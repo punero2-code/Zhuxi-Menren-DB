@@ -1,3 +1,11 @@
-# ZhuXi-bot
-Making a reliable ZhuXi bot that can answer your questions about ZhuXi with reliable printed sources
-(Still under development. Will let you know once alpha version is finished and ready to distribute)
+《주자어류》와 주자학 문헌에 등장하는 608명의 문인·교유 인물을 한눈에 찾아볼 수 있도록 엮은 인명사전입니다. 원전 「어록성씨」와 한·중·일 주자학 연구서 14종을 교차 대조하고, 제미나이 네온(Gemini Neon)을 채찍질해서 만들었습니다.
+
+<<주의사항>>
+
+음력과 연도 표기 기준: 본 DB의 연도는 해당 음력 해에 대응하는 서력 연도로 적었으며, 월·일은 원전의 음력 표기를 그대로 따랐습니다. 따라서 음력 11~12월 등 해가 바뀌는 시기의 기록은 실제 양력과 연도가 1년 다를 수 있습니다.
+
+기록자 오류 및 학술 이설: 《주자어류》 권두 「어록성씨」의 연대·성명 오기나 연구자별 사사년 이설이 있는 인물은 항목 상단의 ‘학술 이설 및 동명이인 확인’ 안내를 함께 참고하시기 바랍니다.
+
+동명이인·비문인 구분: 黃榦/黃幹, 黃謙(남안/광택), 周僩/沈僩(동명 별인)·周侗(동자 별인) 등 혼동하기 쉬운 인물과 사숙(私淑)·비문인(非門人/存疑)은 별도 항목으로 분리·표시했습니다.
+
+오류를 발견하시거든 thomasahn@ulsan.ac.kr 로 제보해주시기 바랍니다. 검토후 업데이트하겠습니다.
