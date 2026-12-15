@@ -1068,15 +1068,28 @@ window.ZHU_DISCIPLES_DB = [{"id":"D0001","name":"柯翰","zi":"國材","hao":"",
       return true;
     });
 
-    if (state.sort === 'recorder') {
-      arr.sort((a,b) => (b.is_recorder - a.is_recorder) || ((b.yulei_entry_count||0) - (a.yulei_entry_count||0)) || a.ko_name.localeCompare(b.ko_name,'ko'));
-    } else if (state.sort === 'error') {
-      arr.sort((a,b) => (b.xingshi_error - a.xingshi_error) || (b.has_conflict - a.has_conflict) || a.ko_name.localeCompare(b.ko_name,'ko'));
-    } else if (state.sort === 'birth') {
-      arr.sort((a,b) => (a.birth_year - b.birth_year) || a.ko_name.localeCompare(b.ko_name,'ko'));
-    } else {
-      arr.sort((a,b) => (a.name.startsWith('不知何氏') - b.name.startsWith('不知何氏')) || a.ko_name.localeCompare(b.ko_name,'ko'));
-    }
+    const headwordRank = (d) => {
+      if (!q) return 0;
+      const ko = (d.ko_name || '').toLowerCase();
+      const han = (d.name || '').toLowerCase();
+      const aliases = (d.search_aliases || []).map(a => a.toLowerCase());
+      if (ko === q || han === q || aliases.includes(q)) return 0;
+      if (ko.includes(q) || han.includes(q) || aliases.some(a => a.includes(q))) return 1;
+      return 2;
+    };
+
+    const baseCmp = (a, b) => {
+      if (state.sort === 'recorder') {
+        return (b.is_recorder - a.is_recorder) || ((b.yulei_entry_count||0) - (a.yulei_entry_count||0)) || a.ko_name.localeCompare(b.ko_name,'ko');
+      } else if (state.sort === 'error') {
+        return (b.xingshi_error - a.xingshi_error) || (b.has_conflict - a.has_conflict) || a.ko_name.localeCompare(b.ko_name,'ko');
+      } else if (state.sort === 'birth') {
+        return (a.birth_year - b.birth_year) || a.ko_name.localeCompare(b.ko_name,'ko');
+      }
+      return (a.name.startsWith('不知何氏') - b.name.startsWith('不知何氏')) || a.ko_name.localeCompare(b.ko_name,'ko');
+    };
+
+    arr.sort((a, b) => (q ? (headwordRank(a) - headwordRank(b)) : 0) || baseCmp(a, b));
 
     state.filtered = arr;
     elMatch.textContent = arr.length;
